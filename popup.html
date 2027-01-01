@@ -1,9 +1,19 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
   <head>
+    <style>
+      #status {
+        margin: 0;
+        max-inline-size: 15rem;
+      }
+      #status:not(:empty) {
+        margin-block-start: 0.5rem;
+      }
+    </style>
     <script src="popup.js"></script>
   </head>
   <body>
-    <button id="toggleButton">Toggle Bold Text</button>
+    <button type="button" id="toggleButton">Toggle Bold Text</button>
+    <p id="status" role="status"></p>
   </body>
 </html>

@@ -9,11 +9,13 @@ boldTextSheet.replaceSync(`
   }
 `);
 
-chrome.runtime.onMessage.addListener(function(request) {
-  if (request.action === "toggleBold") {
-    const sheets = document.adoptedStyleSheets;
-    document.adoptedStyleSheets = sheets.includes(boldTextSheet)
-      ? sheets.filter(sheet => sheet !== boldTextSheet)
-      : [...sheets, boldTextSheet];
-  }
+chrome.runtime.onMessage.addListener(function(request, _sender, sendResponse) {
+  if (request?.action !== "toggleBold") return;
+
+  const sheets = document.adoptedStyleSheets;
+  const bold = !sheets.includes(boldTextSheet);
+  document.adoptedStyleSheets = bold
+    ? [...sheets, boldTextSheet]
+    : sheets.filter(sheet => sheet !== boldTextSheet);
+  sendResponse({bold});
 });
